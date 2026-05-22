@@ -1,8 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
+# Dependencies
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,32 +8,53 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# Next.js / React build output
+.next/
+out/
+build/
+dist/
 
-# next.js
-/.next/
-/out/
+# Test and coverage output
+coverage/
+playwright-report/
+test-results/
 
-# production
-/build
-
-# misc
-.DS_Store
+# Local environment and secrets
+.env
+.env.*
+!.env.example
 *.pem
 
-# debug
+# Local Pitwall replay/runtime state
+.pitwall/
+
+# Local Prisma / SQLite data
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-shm
+prisma/*.db-wal
+
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+# TypeScript / tooling caches
 *.tsbuildinfo
-next-env.d.ts
+.eslintcache
+.turbo/
+.cache/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+CLAUDE.md
+AGENTS.md
+
+# Deployment
+.vercel/
+.netlify/

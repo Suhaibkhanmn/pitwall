@@ -1,0 +1,212 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  sessionKey       Int       @id
+  sessionType      String
+  sessionName      String
+  dateStart        DateTime
+  dateEnd          DateTime?
+  meetingKey       Int
+  circuitKey       Int?
+  circuitShortName String
+  countryKey       Int?
+  countryCode      String?
+  countryName      String
+  location         String
+  gmtOffset        String?
+  year             Int
+  cachedAt         DateTime  @default(now())
+
+  @@map("sessions")
+}
+
+model Driver {
+  sessionKey    Int
+  driverNumber  Int
+  meetingKey    Int
+  broadcastName String?
+  fullName      String
+  nameAcronym   String?
+  teamName      String
+  teamColour    String?
+  firstName     String?
+  lastName      String?
+  headshotUrl   String?
+  countryCode   String?
+
+  @@id([sessionKey, driverNumber])
+  @@map("drivers")
+}
+
+model Lap {
+  sessionKey      Int
+  driverNumber    Int
+  lapNumber       Int
+  dateStart       DateTime?
+  lapDuration     Float?
+  durationSector1 Float?
+  durationSector2 Float?
+  durationSector3 Float?
+  isPitOutLap     Boolean?
+  i1Speed         Int?
+  i2Speed         Int?
+  stSpeed         Int?
+
+  @@id([sessionKey, driverNumber, lapNumber])
+  @@map("laps")
+}
+
+model Stint {
+  sessionKey      Int
+  driverNumber    Int
+  stintNumber     Int
+  meetingKey      Int
+  lapStart        Int?
+  lapEnd          Int?
+  compound        String?
+  tyreAgeAtStart  Int?
+
+  @@id([sessionKey, driverNumber, stintNumber])
+  @@map("stints")
+}
+
+model PitStop {
+  id           String   @id
+  sessionKey   Int
+  driverNumber Int
+  meetingKey   Int
+  date         DateTime
+  lapNumber    Int?
+  pitDuration  Float?
+  laneDuration Float?
+  stopDuration Float?
+
+  @@map("pit_stops")
+}
+
+model PositionSample {
+  id           String   @id
+  sessionKey   Int
+  driverNumber Int
+  meetingKey   Int
+  date         DateTime
+  position     Int
+
+  @@map("position_samples")
+}
+
+model StartingGrid {
+  id           String @id
+  sessionKey   Int
+  driverNumber Int
+  meetingKey   Int
+  position     Int
+  lapDuration  Float?
+
+  @@map("starting_grid")
+}
+
+model IntervalSample {
+  id                 String   @id
+  sessionKey         Int
+  driverNumber       Int
+  meetingKey         Int
+  date               DateTime
+  intervalToLeader   String?
+  gapToLeaderSeconds Float?
+  gapToAheadSeconds  Float?
+  aheadDriverNumber  Int?
+
+  @@map("interval_samples")
+}
+
+model WeatherSample {
+  id               String   @id
+  sessionKey       Int
+  meetingKey       Int
+  date             DateTime
+  airTemperature   Float?
+  humidity         Float?
+  pressure         Float?
+  rainfall         Float?
+  trackTemperature Float?
+  windDirection    Int?
+  windSpeed        Float?
+
+  @@map("weather_samples")
+}
+
+model RaceControlMessage {
+  id               String   @id
+  sessionKey       Int
+  meetingKey       Int
+  date             DateTime
+  category         String?
+  flag             String?
+  scope            String?
+  sector           Int?
+  lapNumber        Int?
+  driverNumber     Int?
+  qualifyingPhase  Int?
+  message          String
+
+  @@map("race_control_messages")
+}
+
+model TeamRadio {
+  id               String   @id
+  sessionKey       Int
+  driverNumber     Int
+  meetingKey       Int
+  date             DateTime
+  recordingUrl     String
+  transcriptStatus String?
+  transcriptText   String?
+  transcriptSummary String?
+  transcriptUpdatedAt DateTime?
+
+  @@map("team_radio")
+}
+
+model TimelineEvent {
+  eventId      String   @id
+  sessionKey   Int
+  kind         String
+  sortKey      Int
+  date         DateTime
+  lapNumber    Int?
+  driverNumber Int?
+  teamName     String?
+  title        String
+  summary      String
+  compoundFrom String?
+  compoundTo   String?
+  payload      String?
+
+  @@map("timeline_events")
+}
+
+model Explanation {
+  id             Int      @id @default(autoincrement())
+  sessionKey     Int
+  eventId        String
+  focusType      String
+  focusValue     String?
+  manualQuestion String?
+  whatHappened   String
+  whyLikely      String
+  tradeoff       String
+  confidence     Float
+  watchNext      String
+  factors        String
+  createdAt      DateTime @default(now())
+
+  @@map("explanations")
+}
